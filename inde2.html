@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de IMC</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        #resultado {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Calculadora de IMC</h2>
+
+    <input type="text" id="nome" placeholder="Seu nome">
+    <input type="number" id="altura" placeholder="Altura (ex: 1.75)">
+    <input type="number" id="peso" placeholder="Peso (kg)">
+
+    <button onclick="calcularIMC()">Calcular</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function calcularIMC() {
+    let nome = document.getElementById("nome").value
+    let altura = Number(document.getElementById("altura").value)
+    let peso = Number(document.getElementById("peso").value)
+
+    let IMC = peso / (altura * altura)
+
+    let texto = ""
+    let cor = ""
+
+    if (IMC < 18.5) {
+        texto = "Abaixo do peso"
+        cor = "orange"
+    } else if (IMC < 25) {
+        texto = "Peso adequado"
+        cor = "green"
+    } else if (IMC < 30) {
+        texto = "Sobrepeso"
+        cor = "goldenrod"
+    } else if (IMC < 35) {
+        texto = "Obesidade Grau 1"
+        cor = "red"
+    } else if (IMC < 40) {
+        texto = "Obesidade Grau 2"
+        cor = "darkred"
+    } else {
+        texto = "Obesidade Grau 3"
+        cor = "black"
+    }
+
+    document.getElementById("resultado").innerHTML =
+        "Nome: " + nome + "<br>" +
+        "IMC: " + IMC.toFixed(2) + "<br>" +
+        "<span style='color:" + cor + "; font-size:18px;'>" + texto + "</span>"
+}
+</script>
+
+</body>
+</html>
